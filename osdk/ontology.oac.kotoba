@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-jsic-3914
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.gamesoftwareproduction.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-jsic-3914")
+  (:iri-base "https://itonami.cloud/ns/game-software-production#")
+
+  (class :game-software-production/GameSpec
+    (:extends [:kotoba/Resource])
+    (:implements [:game-software-production/DomainGovernedArtifact])
+    (:primary-key :game-software-production/entityId)
+    (:required [:game-software-production/entityId :game-software-production/title :game-software-production/genre :game-software-production/version :game-software-production/isApproved])
+    (:invariant "Every :weapon/evolves-to reference must resolve to an existing weapon entry; every boss phase threshold must descend monotonically to zero.")
+    (:meaning "Invariant enforcer for game specification coherence"))
+
+  (class :game-software-production/BuildArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:game-software-production/DomainGovernedArtifact])
+    (:primary-key :game-software-production/entityId)
+    (:required [:game-software-production/entityId :game-software-production/buildNumber :game-software-production/platform :game-software-production/artifactPath :game-software-production/buildDurationMs :game-software-production/producedAt])
+    (:invariant "No BuildArtifact may be linked to a ReleaseRecord unless a binding GovernanceDecision with decision='approve' exists on the originating Acto")
+    (:meaning "Mandatory approval checkpoint between proposal and commit"))
+
+  (class :game-software-production/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:game-software-production/DomainGovernedArtifact])
+    (:primary-key :game-software-production/entityId)
+    (:required [:game-software-production/entityId :game-software-production/decision :game-software-production/rationale :game-software-production/decidedAt :game-software-production/isBinding])
+    (:invariant "The best weapon's sustained DPS must exceed the terminal spawn rate's aggregate damage output; otherwise the probe must report passed=false.")
+    (:meaning "Validation layer ensuring gameplay balance"))
+
+  (class :game-software-production/ActorProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:game-software-production/DomainGovernedArtifact])
+    (:primary-key :game-software-production/entityId)
+    (:required [:game-software-production/entityId :game-software-production/proposalType :game-software-production/confidence :game-software-production/proposedAt :game-software-production/requiresGovernance])
+    (:invariant "The GameOps advisor may propose but never directly create a ReleaseRecord; only the governor-authorized path can produce a shipped artifact.")
+    (:meaning "Role boundary between advisor and governor actors"))
+
+  (class :game-software-production/PhysicsProbe
+    (:extends [:kotoba/Resource])
+    (:implements [:game-software-production/DomainGovernedArtifact])
+    (:primary-key :game-software-production/entityId)
+    (:required [:game-software-production/entityId :game-software-production/probeName :game-software-production/measuredValue :game-software-production/threshold :game-software-production/passed :game-software-production/ranAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An automated measurement probe that validates game physics invariants such as damage thresholds and spawn-rate sustainability."))
+
+  (class :game-software-production/ReleaseRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:game-software-production/DomainGovernedArtifact])
+    (:primary-key :game-software-production/entityId)
+    (:required [:game-software-production/entityId :game-software-production/releaseVersion :game-software-production/releaseNotes :game-software-production/shippedAt :game-software-production/isPublic])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A shipped release entry tracking the final artifact, its governance chain, and distribution metadata."))
+
+  (relation :game-software-production/gameSpecBuildArtifacts
+    (:from :game-software-production/GameSpec)
+    (:to :game-software-production/BuildArtifact)
+    (:foreign-key :game-software-production/entityId))
+
+  (relation :game-software-production/actorProposalGovernanceDecisions
+    (:from :game-software-production/ActorProposal)
+    (:to :game-software-production/GovernanceDecision)
+    (:foreign-key :game-software-production/entityId))
+
+  (relation :game-software-production/gameSpecPhysicsProbes
+    (:from :game-software-production/GameSpec)
+    (:to :game-software-production/PhysicsProbe)
+    (:foreign-key :game-software-production/entityId))
+
+  (relation :game-software-production/buildArtifactReleaseRecords
+    (:from :game-software-production/BuildArtifact)
+    (:to :game-software-production/ReleaseRecord)
+    (:foreign-key :game-software-production/entityId))
+
+  (relation :game-software-production/governanceDecisionReleaseRecords
+    (:from :game-software-production/GovernanceDecision)
+    (:to :game-software-production/ReleaseRecord)
+    (:foreign-key :game-software-production/entityId))
+
+  (action :game-software-production/propose-build
+    (:target :game-software-production/ActorProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ActorProposal record suggesting a build action for a given GameSpec."))
+
+  (action :game-software-production/submit-governance-review
+    (:target :game-software-production/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new GovernanceDecision evaluating an ActorProposal before commit."))
+
+  (action :game-software-production/run-physics-probe
+    (:target :game-software-production/PhysicsProbe)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes an automated physics invariant check against a GameSpec and logs the result."))
+
+  (action :game-software-production/ship-release
+    (:target :game-software-production/ReleaseRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a ReleaseRecord linking an approved BuildArtifact and its authorizing GovernanceDecision."))
+
+  (action :game-software-production/approve-game-spec
+    (:target :game-software-production/GameSpec)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a GameSpec as governor-approved, enabling downstream build proposals."))
+
+)
