@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GameSpec } from './GameSpec.js';
+import type { Jsic3914ConceptNode } from './Jsic3914ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicsProbe {
+export namespace Jsic3914CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredValue'
-    | 'passed'
-    | 'probeName'
-    | 'ranAt'
-    | 'threshold'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedGameSpec: $SingleLinkAccessor<GameSpec>;
+    readonly sourceConcept: $SingleLinkAccessor<Jsic3914ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace PhysicsProbe {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace PhysicsProbe {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'MappingRelation'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProbeName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly probeName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RanAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly ranAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Threshold'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly threshold: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PhysicsProbe {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicsProbe, PhysicsProbe.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Jsic3914CrosswalkEdge, Jsic3914CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsProbe.Props = keyof PhysicsProbe.Props,
-  > = $Osdk.Instance<PhysicsProbe, OPTIONS, K>;
+    K extends keyof Jsic3914CrosswalkEdge.Props = keyof Jsic3914CrosswalkEdge.Props,
+  > = $Osdk.Instance<Jsic3914CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsProbe.Props = keyof PhysicsProbe.Props,
+    K extends keyof Jsic3914CrosswalkEdge.Props = keyof Jsic3914CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicsProbe extends $ObjectTypeDefinition {
+export interface Jsic3914CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicsProbe';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Jsic3914CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicsProbe.ObjectSet;
-    props: PhysicsProbe.Props;
-    linksType: PhysicsProbe.Links;
-    strictProps: PhysicsProbe.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicsProbe';
-    description: 'An automated measurement probe that validates game physics invariants such as damage thresholds and spawn-rate sustainability.';
-    displayName: 'Physics Probe';
+    objectSet: Jsic3914CrosswalkEdge.ObjectSet;
+    props: Jsic3914CrosswalkEdge.Props;
+    linksType: Jsic3914CrosswalkEdge.Links;
+    strictProps: Jsic3914CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Jsic3914CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting JSIC-3914 concepts to external registries.';
+    displayName: 'JSIC-3914 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface PhysicsProbe extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedGameSpec: $ObjectMetadata.Link<GameSpec, false>;
+      sourceConcept: $ObjectMetadata.Link<Jsic3914ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface PhysicsProbe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface PhysicsProbe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'MappingRelation'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'OntologyVerificationState'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProbeName'
+       *   display name: 'RepositoryAnchorId'
        */
-      probeName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RanAt'
+       *   display name: 'TargetConceptCode'
        */
-      ranAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Threshold'
+       *   display name: 'TargetSchemeCode'
        */
-      threshold: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PhysicsProbe extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicsProbe';
+    rid: 'ri.Jsic3914CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicsProbe = {
+export const Jsic3914CrosswalkEdge = {
   type: 'object',
-  apiName: 'PhysicsProbe',
+  apiName: 'Jsic3914CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicsProbe',
+    rid: 'ri.Jsic3914CrosswalkEdge',
   },
-} satisfies PhysicsProbe & { internalDoNotUseMetadata: { rid: string } } as PhysicsProbe;
+} satisfies Jsic3914CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Jsic3914CrosswalkEdge;
