@@ -1,5 +1,3 @@
-export { approveGameSpec } from './actions/approveGameSpec.js';
-export { proposeBuild } from './actions/proposeBuild.js';
-export { runPhysicsProbe } from './actions/runPhysicsProbe.js';
-export { shipRelease } from './actions/shipRelease.js';
-export { submitGovernanceReview } from './actions/submitGovernanceReview.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
